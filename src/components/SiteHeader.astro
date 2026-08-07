@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/alnur-logo.png";
+import type { Lang, SiteCopy } from "../data/types";
+
+interface Props {
+  lang: Lang;
+  copy: SiteCopy;
+}
+
+const { lang, copy } = Astro.props;
+const currentPath = Astro.url.pathname;
+const hasLocalizedPath = /^\/(en|ar|es)(?=\/|$)/.test(currentPath);
+const languagePath = (nextLang: Lang) => hasLocalizedPath
+  ? currentPath.replace(/^\/(en|ar|es)(?=\/|$)/, `/${nextLang}`)
+  : `/${nextLang}/`;
+const nav = [
+  ["about", copy.nav.about],
+  ["programs", copy.nav.programs],
+  ["services", copy.nav.services],
+  ["events", copy.nav.events],
+  ["donate", copy.nav.donate],
+  ["contact", copy.nav.contact]
+] as const;
+---
+
+<header class="site-header">
+  <div class="header-shell wrap">
+    <a class="brand" href={`/${lang}/`} aria-label="Alnur Masjid home">
+      <Image src={logo} alt="" width={58} height={58} loading="eager" />
+      <span><strong>Alnur</strong><small>Mosque Islamic Center</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label={copy.navLabel}>
+      {nav.map(([slug, label]) => <a href={`/${lang}/${slug}/`}>{label}</a>)}
+    </nav>
+
+    <div class="header-actions">
+      <div class="language-switcher" aria-label={copy.common.currentLanguage}>
+        {(["en", "ar", "es"] as Lang[]).map((code) => (
+          <a href={languagePath(code)} lang={code} aria-current={code === lang ? "page" : undefined}>{code.toUpperCase()}</a>
+        ))}
+      </div>
+      <a class="button button-small desktop-donate" href={`/${lang}/donate/`}>{copy.common.donate}</a>
+      <details class="mobile-menu">
+        <summary>{copy.common.menu}</summary>
+        <div class="mobile-panel">
+          <nav aria-label={copy.navLabel}>
+            {nav.map(([slug, label]) => <a href={`/${lang}/${slug}/`}>{label}</a>)}
+          </nav>
+          <a class="button" href={`/${lang}/donate/`}>{copy.common.donate}</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,43 @@
+---
+import type { Lang, SiteCopy } from "../data/types";
+import { site } from "../data/constants";
+
+interface Props {
+  lang: Lang;
+  copy: SiteCopy;
+}
+
+const { lang, copy } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="footer-grid wrap">
+    <section>
+      <p class="eyebrow light">Alnur Masjid</p>
+      <h2>{copy.common.footerNote}</h2>
+      <p>{site.address}</p>
+    </section>
+    <section>
+      <h3>{copy.nav.contact}</h3>
+      <a href={site.phoneHref}>{site.phoneDisplay}</a>
+      <a href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a>
+      <a href={site.maps} target="_blank" rel="noopener noreferrer">{copy.common.directions}</a>
+    </section>
+    <section>
+      <h3>{copy.common.social}</h3>
+      <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href={site.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+    </section>
+    <section>
+      <h3>{copy.navLabel}</h3>
+      <a href={`/${lang}/resources/`}>{copy.pages.resources.eyebrow}</a>
+      <a href={`/${lang}/requests/`}>{copy.pages.requests.eyebrow}</a>
+      <a href={`/${lang}/feedback/`}>{copy.pages.feedback.eyebrow}</a>
+    </section>
+  </div>
+  <div class="footer-bottom wrap">
+    <span>© {new Date().getFullYear()} Alnur Mosque Islamic Center</span>
+    <span>Louisville, Kentucky</span>
+  </div>
+</footer>

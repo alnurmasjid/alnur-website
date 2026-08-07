@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionBlock from "../../components/SectionBlock.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import Gallery from "../../components/Gallery.astro";
+import { copies, languages, resolveHref, linkAttrs } from "../../data";
+import { pageSlugs } from "../../data/constants";
+import type { Lang, PageCopy } from "../../data/types";
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => pageSlugs.map((slug) => ({ params: { lang, slug }, props: { lang, slug, page: copies[lang].pages[slug] } })));
+}
+
+interface Props { lang: Lang; slug: string; page: PageCopy }
+const { lang, slug, page } = Astro.props;
+const copy = copies[lang];
+---
+
+<BaseLayout lang={lang} title={page.title} description={page.intro}>
+  <section class="page-hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="wrap narrow">
+      <p class="eyebrow light">{page.eyebrow}</p>
+      <h1>{page.title}</h1>
+      <p class="hero-intro">{page.intro}</p>
+      {(page.primary || page.secondary) && (
+        <div class="button-row">
+          {page.primary && <a class="button button-gold" href={resolveHref(lang, page.primary.href)} {...linkAttrs(page.primary)}>{page.primary.label}{page.primary.external ? " ↗" : ""}</a>}
+          {page.secondary && <a class="button button-outline-light" href={resolveHref(lang, page.secondary.href)} {...linkAttrs(page.secondary)}>{page.secondary.label}{page.secondary.external ? " ↗" : ""}</a>}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {page.sections.map((section, index) => <SectionBlock section={section} lang={lang} copy={copy} index={index} />)}
+
+  {slug === "past-events" && (
+    <section class="section gallery-page"><div class="wrap"><Gallery lang={lang} /></div></section>
+  )}
+  {slug === "contact" && <div id="new-muslim"><ContactForm lang={lang} /></div>}
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import type { SiteCopy } from "../data/types";
+import { site } from "../data/constants";
+
+interface Props { copy: SiteCopy }
+const { copy } = Astro.props;
+---
+
+<section class="prayer-section section" id="prayer" aria-labelledby="prayer-heading">
+  <div class="wrap prayer-grid">
+    <div class="section-heading prayer-copy">
+      <p class="eyebrow">{copy.common.masjidalSource}</p>
+      <h2 id="prayer-heading">{copy.common.prayerTimes}</h2>
+      <p>{copy.common.confirmSchedule}</p>
+      <div class="jumuah-card">
+        <strong>{copy.common.jumuah}</strong>
+        <span>{copy.common.khutbah} <b>1:10 PM</b></span>
+        <span>{copy.common.salah} <b>1:40 PM</b></span>
+      </div>
+      <a class="text-link" href={site.masjidalMonthly} target="_blank" rel="noopener noreferrer">{copy.common.monthlyCalendar} ↗</a>
+    </div>
+    <div class="prayer-frame">
+      <iframe
+        title={copy.common.prayerTimes}
+        src={site.masjidalEmbed}
+        loading="eager"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+  </div>
+</section>

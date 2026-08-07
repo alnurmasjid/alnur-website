@@ -1,0 +1,114 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PrayerPanel from "../../components/PrayerPanel.astro";
+import Gallery from "../../components/Gallery.astro";
+import SocialStrip from "../../components/SocialStrip.astro";
+import heroPhoto from "../../assets/gallery/0043_2024-03-02_184617_IMG_8975_BE2085EA.jpg";
+import { copies, languages, resolveHref } from "../../data";
+import type { Lang } from "../../data/types";
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = copies[lang];
+---
+
+<BaseLayout lang={lang}>
+  <section class="home-hero">
+    <div class="home-hero-photo" aria-hidden="true">
+      <Image src={heroPhoto} alt="" widths={[900, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="wrap hero-grid home-hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow light">{copy.home.eyebrow}</p>
+        <h1>ALNUR MOSQUE <span>ISLAMIC CENTER</span></h1>
+        <p class="random-welcome" data-welcome-messages={JSON.stringify(copy.home.messages)}>{copy.home.messages[0]}</p>
+        <p class="hero-intro">{copy.home.intro}</p>
+        <div class="button-row">
+          <a class="button button-gold" href="#prayer">{copy.home.primary}</a>
+          <a class="button button-outline-light" href={`/${lang}/contact/#new-muslim`}>{copy.home.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SocialStrip lang={lang} />
+
+  <PrayerPanel copy={copy} />
+
+  <section class="section intro-section">
+    <div class="wrap split-heading">
+      <div><p class="eyebrow">{copy.home.welcomeEyebrow}</p><h2>{copy.home.welcomeTitle}</h2></div>
+      <p>{copy.home.welcomeBody}</p>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="section-heading"><p class="eyebrow">{copy.home.exploreEyebrow}</p><h2>{copy.home.exploreTitle}</h2><p>{copy.home.exploreBody}</p></div>
+      <div class="priority-grid">
+        {copy.home.priorities.map((card, index) => (
+          <article class="priority-card">
+            <span class="card-number">0{index + 1}</span>
+            <p class="card-meta">{card.meta}</p>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+            {card.link && <a class="text-link" href={resolveHref(lang, card.link.href)}>{card.link.label} →</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section programs-feature">
+    <div class="wrap">
+      <div class="section-heading"><p class="eyebrow">{copy.home.programsEyebrow}</p><h2>{copy.home.programsTitle}</h2><p>{copy.home.programsBody}</p></div>
+      <div class="program-list">
+        {copy.home.programs.map((program) => (
+          <article>
+            <p class="card-meta">{program.day}</p>
+            <div><h3>{program.title}</h3><p>{program.body}</p></div>
+            <span class="program-audience">{program.meta}</span>
+            {program.link && <a class="round-link" href={resolveHref(lang, program.link.href)} aria-label={program.link.label}>→</a>}
+          </article>
+        ))}
+      </div>
+      <div class="button-row"><a class="button button-ghost" href={`/${lang}/programs/`}>{copy.nav.programs}</a></div>
+    </div>
+  </section>
+
+  <section class="section gallery-section">
+    <div class="wrap">
+      <div class="section-heading"><p class="eyebrow light">{copy.home.galleryEyebrow}</p><h2>{copy.home.galleryTitle}</h2><p>{copy.home.galleryBody}</p></div>
+      <Gallery lang={lang} />
+      <div class="button-row"><a class="button button-outline-light" href={`/${lang}/past-events/`}>{copy.pages["past-events"].eyebrow}</a></div>
+    </div>
+  </section>
+
+  <section class="section donation-band">
+    <div class="wrap split-heading">
+      <div><p class="eyebrow light">{copy.nav.donate}</p><h2>{copy.home.donationTitle}</h2></div>
+      <div><p>{copy.home.donationBody}</p><a class="button button-gold" href={`/${lang}/donate/`}>{copy.common.donate}</a></div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('[data-welcome-messages]').forEach((element) => {
+      const encoded = element.getAttribute('data-welcome-messages');
+      if (!encoded) return;
+      try {
+        const messages = JSON.parse(encoded);
+        if (!Array.isArray(messages) || messages.length === 0) return;
+        const values = new Uint32Array(1);
+        crypto.getRandomValues(values);
+        element.textContent = messages[values[0] % messages.length];
+      } catch {
+        // Keep the server-rendered welcome message if the data cannot be parsed.
+      }
+    });
+  </script>
+</BaseLayout>

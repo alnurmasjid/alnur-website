@@ -1,0 +1,45 @@
+---
+import type { Lang } from "../data/types";
+import { site } from "../data/constants";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const labels = {
+  en: { eyebrow: "Send a message", title: "Write it here. Review it in your email app.", intro: "Until the private inbox is connected, this form prepares an email to the masjid team on your device. Nothing is stored on this website.", name: "Your name", email: "Your email or phone", topic: "What is this about?", message: "Your message", send: "Prepare email", privacy: "Your message stays on your device until you choose Send in your email app." },
+  es: { eyebrow: "Envía un mensaje", title: "Escríbelo aquí. Revísalo en tu correo.", intro: "Hasta conectar la bandeja privada, este formulario prepara un correo al equipo de la mezquita. Nada se guarda en este sitio.", name: "Tu nombre", email: "Tu correo o teléfono", topic: "¿De qué se trata?", message: "Tu mensaje", send: "Preparar correo", privacy: "Tu mensaje permanece en tu dispositivo hasta que elijas Enviar en tu correo." },
+  ar: { eyebrow: "أرسل رسالة", title: "اكتبها هنا وراجعها في تطبيق البريد.", intro: "إلى أن يتم ربط صندوق الرسائل الخاص، يجهز هذا النموذج رسالة بريد إلى فريق المسجد. لا يتم حفظ شيء في الموقع.", name: "الاسم", email: "البريد الإلكتروني أو الهاتف", topic: "موضوع الرسالة", message: "رسالتك", send: "تجهيز البريد", privacy: "تبقى رسالتك على جهازك حتى تختار إرسالها من تطبيق البريد." }
+}[lang];
+---
+
+<section class="section section-soft" id="message" aria-labelledby="message-heading">
+  <div class="wrap contact-form-grid">
+    <div class="section-heading">
+      <p class="eyebrow">{labels.eyebrow}</p>
+      <h2 id="message-heading">{labels.title}</h2>
+      <p>{labels.intro}</p>
+    </div>
+    <form class="contact-form" data-recipient={site.amineEmail}>
+      <label>{labels.name}<input name="name" autocomplete="name" required /></label>
+      <label>{labels.email}<input name="contact" autocomplete="email" required /></label>
+      <label>{labels.topic}<input name="topic" required /></label>
+      <label>{labels.message}<textarea name="message" rows="7" required></textarea></label>
+      <p class="form-note">{labels.privacy}</p>
+      <button class="button" type="submit">{labels.send}</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.contact-form').forEach((element) => {
+    element.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!(form instanceof HTMLFormElement)) return;
+      const values = new FormData(form);
+      const recipient = form.dataset.recipient;
+      const topic = String(values.get('topic') || 'Website message');
+      const body = [`Name: ${values.get('name')}`, `Reply to: ${values.get('contact')}`, '', String(values.get('message') || '')].join('\n');
+      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(body)}`;
+    });
+  });
+</script>

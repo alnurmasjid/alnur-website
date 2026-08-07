@@ -1,0 +1,129 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ChatLauncher from "../components/ChatLauncher.astro";
+import { copies } from "../data";
+import { site } from "../data/constants";
+import type { Lang } from "../data/types";
+import "../styles/global.css";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const copy = copies[lang];
+const pageTitle = title ? `${title} | ${site.shortName}` : `${site.shortName} | Louisville, Kentucky`;
+const pageDescription = description ?? copy.metaDescription;
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, "https://www.alnurmasjid.org");
+const alternatePath = (nextLang: Lang) => pathname.replace(/^\/(en|ar|es)(?=\/|$)/, `/${nextLang}`);
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Mosque",
+  name: site.name,
+  url: canonical.origin,
+  telephone: site.phoneDisplay,
+  email: site.infoEmail,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "2815 S 4th St",
+    addressLocality: "Louisville",
+    addressRegion: "KY",
+    postalCode: "40208",
+    addressCountry: "US"
+  },
+  sameAs: [site.facebook, site.instagram, site.youtube]
+};
+---
+
+<!doctype html>
+<html lang={lang} dir={copy.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123b32" />
+    <meta name="description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:locale" content={copy.locale} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(alternatePath("en"), canonical.origin)} />
+    <link rel="alternate" hreflang="ar" href={new URL(alternatePath("ar"), canonical.origin)} />
+    <link rel="alternate" hreflang="es" href={new URL(alternatePath("es"), canonical.origin)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternatePath("en"), canonical.origin)} />
+    <link rel="preconnect" href="https://timing.athanplus.com" crossorigin />
+    <title>{pageTitle}</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{copy.skip}</a>
+    <SiteHeader lang={lang} copy={copy} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} copy={copy} />
+    <ChatLauncher lang={lang} label={copy.common.askAlnur} />
+    <script>
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (!reducedMotion.matches) {
+        document.documentElement.classList.add('motion-ready');
+
+        const revealTargets = document.querySelectorAll<HTMLElement>([
+          '.section-heading',
+          '.intro-section .split-heading',
+          '.content-card',
+          '.priority-card',
+          '.program-list article',
+          '.social-links a',
+          '.jumuah-card',
+          '.prayer-frame',
+          '.gallery-item'
+        ].join(','));
+
+        revealTargets.forEach((element, index) => {
+          element.classList.add('reveal-item');
+          element.style.setProperty('--reveal-delay', `${(index % 4) * 70}ms`);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+        revealTargets.forEach((element) => observer.observe(element));
+
+        const heroPhoto = document.querySelector<HTMLElement>('.home-hero-photo');
+        const heroCopy = document.querySelector<HTMLElement>('.home-hero .hero-copy');
+        const pageMotif = document.querySelector<HTMLElement>('.page-hero .hero-pattern');
+        let frameRequested = false;
+
+        const updateParallax = () => {
+          const distance = Math.min(window.scrollY, window.innerHeight * 1.2);
+          heroPhoto?.style.setProperty('--parallax-photo', `${Math.min(distance * 0.09, 72)}px`);
+          heroCopy?.style.setProperty('--parallax-copy', `${Math.max(distance * -0.025, -20)}px`);
+          pageMotif?.style.setProperty('--parallax-motif', `${Math.min(distance * 0.045, 28)}px`);
+          frameRequested = false;
+        };
+
+        const requestParallax = () => {
+          if (frameRequested) return;
+          frameRequested = true;
+          requestAnimationFrame(updateParallax);
+        };
+
+        updateParallax();
+        window.addEventListener('scroll', requestParallax, { passive: true });
+      }
+    </script>
+  </body>
+</html>
