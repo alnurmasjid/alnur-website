@@ -1,0 +1,126 @@
+/* Floating controls: the giving invitation and the Ask Alnur button.
+   Loaded after the main stylesheet. Behaviour lives in /scripts/floating-controls-20261203.js. */
+
+/* ---------- Giving invitation: a slim bar at the bottom, shown only after the visitor has read on ---------- */
+.giving-nudge[id] {
+  left: auto;
+  right: auto;
+  inset-inline: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(680px, calc(100vw - 13rem));
+  max-width: none;
+  max-height: none;
+  margin-inline: auto;
+  padding: .7rem .75rem .7rem 1.15rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "title action close" "line action close";
+  align-items: center;
+  column-gap: .9rem;
+  row-gap: .1rem;
+  overflow: visible;
+  box-shadow: 0 10px 30px #021b1740;
+}
+.giving-nudge[id][hidden] { display: none; }
+.giving-nudge[id] .giving-nudge-kicker,
+.giving-nudge[id] .giving-nudge-verse,
+.giving-nudge[id] small { display: none; }
+.giving-nudge[id] h2 {
+  grid-area: title;
+  max-width: none;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.giving-nudge[id] > p {
+  grid-area: line;
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.35;
+}
+.giving-nudge[id] .giving-nudge-action {
+  grid-area: action;
+  width: auto;
+  white-space: nowrap;
+}
+.giving-nudge[id] .giving-nudge-close {
+  grid-area: close;
+  position: static;
+  inset: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .giving-nudge[id] {
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  @starting-style {
+    .giving-nudge[id] { opacity: 0; transform: translateY(10px); }
+  }
+}
+
+/* Phones: two short rows, and room on the outer edge so the Ask Alnur button never sits on top of it. */
+@media (width <= 700px) {
+  .giving-nudge[id] {
+    inset-inline-start: 1rem;
+    inset-inline-end: calc(1rem + 52px + .6rem);
+    width: auto;
+    margin-inline: 0;
+    padding: .7rem .5rem .75rem .9rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title close" "action action";
+    row-gap: .45rem;
+    column-gap: .25rem;
+  }
+  .giving-nudge[id] h2 { font-size: 1.05rem; }
+  .giving-nudge[id] > p:not(.giving-nudge-kicker):not(.giving-nudge-verse) { display: none; }
+  .giving-nudge[id] .giving-nudge-action { width: 100%; min-height: 44px; }
+  .giving-nudge[id] .giving-nudge-close { margin-block: -.35rem; }
+}
+
+/* ---------- Ask Alnur button ---------- */
+.chat-launcher {
+  transition: transform .22s ease, opacity .22s ease, background-color .18s, padding .18s, gap .18s;
+}
+.chat-launcher .chat-label {
+  transition: max-width .2s ease, opacity .2s ease;
+}
+
+/* Below 1600px there is no room for the full pill beside the page, so it rests as a circle
+   and opens its label when pointed at or focused. */
+@media (width > 520px) and (width < 1600px) {
+  .chat-launcher,
+  [dir=rtl] .chat-launcher {
+    padding: .55rem;
+    gap: 0;
+  }
+  .chat-launcher .chat-label {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .chat-launcher:hover,
+  .chat-launcher:focus-visible {
+    gap: .65rem;
+    padding-inline-end: 1rem;
+  }
+  .chat-launcher:hover .chat-label,
+  .chat-launcher:focus-visible .chat-label {
+    max-width: 9rem;
+    opacity: 1;
+  }
+}
+
+/* Where the button would sit on top of the page itself (phones, tablets, small laptops),
+   the script tucks it away while the visitor reads down and brings it back when they scroll up. */
+.chat-launcher.is-tucked:not(:focus-visible) {
+  opacity: 0;
+  transform: translateY(calc(100% + 2rem));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher,
+  .chat-launcher .chat-label { transition: none; }
+}
