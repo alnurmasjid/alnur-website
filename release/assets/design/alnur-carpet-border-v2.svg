@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64" fill="none">
+  <defs>
+    <g id="petal" stroke="#f3e4b6" stroke-width=".7" fill="#d8b875">
+      <path d="M0 0C-8-5-6-14 0-20C6-14 8-5 0 0Z"/><path d="M0-2V-17"/>
+    </g>
+    <g id="flower">
+      <use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/>
+      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+      <circle r="4" fill="#f3e4b6"/><circle r="2" fill="#9e7b3c"/>
+    </g>
+  </defs>
+  <!-- Floral frieze has its own full-height repeat, not a cropped prayer arch. -->
+  <g stroke="#d8b875" stroke-width="1.3">
+    <path d="M0 6H160M0 10H160M0 54H160M0 58H160"/>
+    <path d="M0 32C10 32 12 15 27 17C47 19 46 43 59 43C77 43 67 19 80 19C93 19 83 43 101 43C114 43 113 19 133 17C148 15 150 32 160 32"/>
+    <path d="M0 32C10 32 12 49 27 47C47 45 46 21 59 21C77 21 67 45 80 45C93 45 83 21 101 21C114 21 113 45 133 47C148 49 150 32 160 32"/>
+    <path d="M54 34C46 28 46 19 51 14C52 21 61 26 54 34ZM106 34C114 28 114 19 109 14C108 21 99 26 106 34Z" fill="#d8b875"/>
+    <path d="M65 40C70 46 67 51 61 50C65 47 58 43 65 40ZM95 40C90 46 93 51 99 50C95 47 102 43 95 40Z" fill="#f3e4b6"/>
+  </g>
+  <use href="#flower" transform="translate(26 32) scale(.8)"/>
+  <use href="#flower" transform="translate(134 32) scale(.8)"/>
+  <path d="M77 32L80 27L83 32L80 37Z" fill="#f3e4b6"/>
+</svg>

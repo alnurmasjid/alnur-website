@@ -1,0 +1,2 @@
+/* One current program remains. Do not reserve an empty second card. */
+.current-programs .current-programs-grid{grid-template-columns:minmax(0,1fr)}

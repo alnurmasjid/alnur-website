@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280">
+  <!-- Lightweight geometric interpretation of Alnur's carpet arches and interlace.
+       Not an exact reproduction or AI-generated documentary image. -->
+  <g fill="none" stroke="#f2d58a" stroke-width="1.5">
+    <path d="M0 224V120C0 72 58 50 90 18c32 32 90 54 90 102v104M180 224V120c0-48 58-70 90-102 32 32 90 54 90 102v104"/>
+    <path d="M10 222V120c0-42 52-63 80-89 28 26 80 47 80 89v102M190 222V120c0-42 52-63 80-89 28 26 80 47 80 89v102"/>
+    <path d="M0 238h360M0 247h360M0 273h360M0 279h360"/>
+    <path d="M20 247q20 26 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0M20 273q20-26 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+    <path d="M180 32q-14 14 0 28t0 28t0 28t0 28t0 28t0 28M180 32q14 14 0 28t0 28t0 28t0 28t0 28t0 28M0 32q14 14 0 28t0 28t0 28t0 28t0 28t0 28M360 32q-14 14 0 28t0 28t0 28t0 28t0 28t0 28"/>
+  </g>
+</svg>

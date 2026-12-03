@@ -1,0 +1,17 @@
+/* Only real Mammoth Cave photography on the public Quest page. */
+.quest-adventure .quest-photo-hero { margin-bottom:1.75rem; background:#121f19; }
+.quest-adventure .quest-photo-hero img { aspect-ratio:1.8/1; object-fit:cover; object-position:50% 52%; }
+.quest-adventure .quest-photo-hero figcaption { color:#d6d8c7; font-size:.8rem; line-height:1.5; padding:.55rem .8rem; border-top:1px solid #526153; }
+.quest-photo-story { margin-block:1.5rem; }
+.quest-photo-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+.quest-photo-pair figure { margin:0; min-width:0; }
+.quest-photo-pair img { display:block; width:100%; height:auto; aspect-ratio:1.15/1; object-fit:cover; object-position:50% 55%; border:1px solid #697561; }
+.quest-photo-pair figcaption { font-size:.9rem; color:#faf1df; line-height:1.5; padding-block:.5rem; }
+.quest-photo-credit { margin:.2rem 0 0; color:#d6d8c7; font-size:.8rem; line-height:1.65; }
+.quest-photo-credit a { color:#e8bb73; text-underline-offset:.2em; }
+@media(max-width:760px) {
+ .quest-adventure .quest-photo-hero img { aspect-ratio:1.6/1; }
+ .quest-photo-pair { gap:.65rem; }
+ .quest-photo-pair img { aspect-ratio:.9/1; }
+ .quest-photo-pair figcaption { font-size:.82rem; }
+}

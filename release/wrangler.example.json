@@ -1,0 +1,33 @@
+{
+  "name": "alnur-website",
+  "account_id": "REPLACE_IN_PRIVATE_CONFIG_ONLY",
+  "main": "./runtime/worker.js",
+  "compatibility_date": "2026-08-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "no_bundle": true,
+  "workers_dev": false,
+  "preview_urls": false,
+  "keep_vars": true,
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/prayer-times",
+      "/api/quest/*",
+      "/quest/manage",
+      "/quest/manage/*",
+      "/quest/board",
+      "/quest/board/*",
+      "/quest/team",
+      "/quest/team/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "QUEST_DB",
+      "database_id": "REPLACE_IN_PRIVATE_CONFIG_ONLY",
+      "database_name": "REPLACE_IN_PRIVATE_CONFIG_ONLY"
+    }
+  ]
+}

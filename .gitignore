@@ -4,3 +4,6 @@ dist/
 .env
 .DS_Store
 *.log
+
+# The published Worker file holds volunteer account records. It stays on the publishing computer.
+release/runtime/worker.js
