@@ -1,0 +1,210 @@
+/* Round two polish: one heading scale, three button styles, and a wider prayer board on the homepage.
+   Loaded after the main stylesheet on every page that uses the shared layout. */
+
+/* ---------- Headings: one size per level ---------- */
+:is(.home-page, .interior-page) h2:not(.sr-only) {
+  font-size: clamp(2.05rem, 1.15rem + 2.4vw, 3rem);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+:is(.home-page, .interior-page) h3:not(.sr-only):not(.prayer-day-controls h3) {
+  font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+/* The giving bar keeps its own small heading. */
+:is(.home-page, .interior-page) .giving-nudge[id] h2 {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+[dir="rtl"] :is(.home-page, .interior-page) :is(h2, h3):not(.sr-only) {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+/* ---------- Buttons: gold for the main action, outlined for the second, text links for the rest ---------- */
+.button {
+  border-radius: 4px;
+  font-weight: 750;
+}
+
+.button-ghost,
+.button-outline-light {
+  border-color: rgba(246, 243, 233, 0.62);
+}
+
+.button-small.desktop-donate {
+  border-radius: 4px;
+}
+
+/* ---------- Top strip: the next prayer, read from the live prayer board ---------- */
+.worship-utility .next-prayer-time {
+  font-weight: 650;
+  margin-inline-start: 0.35em;
+}
+
+.worship-utility .next-prayer-time::before {
+  content: "·";
+  margin-inline-end: 0.35em;
+}
+
+.worship-utility .next-prayer-arrow {
+  margin-inline-start: 0.3em;
+}
+
+/* ---------- Homepage prayer board: one wide row on laptops and desktops ---------- */
+@media (min-width: 1100px) {
+  .home-page .prayer-section {
+    padding-block: 3.5rem 4rem;
+  }
+
+  .home-page .prayer-section::before {
+    display: none;
+  }
+
+  .home-page .prayer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+    align-content: start;
+  }
+
+  .home-page .prayer-section .prayer-copy,
+  .home-page .prayer-section .prayer-copy h2 {
+    max-width: none;
+  }
+
+  .home-page .prayer-section .prayer-copy {
+    margin-bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 3rem;
+  }
+
+  .home-page .prayer-copy h2 {
+    margin: 0;
+  }
+
+  .home-page .prayer-copy p {
+    max-width: 44ch;
+    margin: 0;
+  }
+
+  .home-page .prayer-native {
+    max-width: none;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+    grid-template-areas:
+      "head table"
+      "next table"
+      "jumuah table"
+      "meta table"
+      "links links";
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+
+  .home-page .prayer-native [data-prayer-ready]:not([hidden]) {
+    display: contents;
+  }
+
+  .home-page .prayer-native-heading {
+    grid-area: head;
+    border-bottom: 0;
+  }
+
+  .home-page .prayer-data-status {
+    grid-area: table;
+    min-height: 0;
+  }
+
+  .home-page .prayer-next-congregation {
+    grid-area: next;
+    margin: 0 1.4rem 0.9rem;
+  }
+
+  .home-page .prayer-native-jumuah {
+    grid-area: jumuah;
+    border-bottom: 0;
+    border-top: 1px solid #a5beb02b;
+  }
+
+  .home-page .prayer-data-meta {
+    grid-area: meta;
+    align-self: end;
+  }
+
+  .home-page .prayer-native .embed-fallback {
+    grid-area: links;
+  }
+
+  /* The table turns sideways: one column per prayer, with the row labels in the first column. */
+  .home-page .prayer-native-table {
+    grid-area: table;
+    align-self: center;
+    display: grid;
+    grid-template-columns: auto repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    width: auto;
+    margin: 1.4rem 1.4rem 1.4rem 0;
+    padding-inline-start: 1.4rem;
+    border-inline-start: 1px solid #e7cc8d35;
+    background: none;
+  }
+
+  .home-page .prayer-native-table thead,
+  .home-page .prayer-native-table tbody {
+    display: contents;
+  }
+
+  .home-page .prayer-native-table tr {
+    display: grid;
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+  }
+
+  .home-page .prayer-native-table th,
+  .home-page .prayer-native-table td,
+  .home-page .prayer-native-table th:first-child {
+    width: auto;
+    border-bottom: 0;
+    padding: 0.6rem 0.5rem;
+    text-align: center;
+    align-self: center;
+  }
+
+  .home-page .prayer-native-table thead th,
+  .home-page .prayer-native-table thead th:not(:first-child) {
+    text-align: start;
+    white-space: nowrap;
+    padding-inline: 0 1.25rem;
+    background: none;
+  }
+
+  .home-page .prayer-native-table tr:not(.is-next),
+  .home-page .prayer-native-table tr:not(.is-next) > * {
+    background: none;
+  }
+
+  .home-page .prayer-native-table tbody th {
+    font-size: 1rem;
+    border-bottom: 1px solid #a5beb021;
+  }
+
+  .home-page .prayer-native-table td:last-child {
+    font-size: 1.35rem;
+  }
+
+  .home-page .prayer-native-table .is-next th,
+  [dir="rtl"] .home-page .prayer-native-table .is-next th {
+    box-shadow: inset 0 3px var(--board-gold);
+  }
+}
