@@ -227,6 +227,28 @@ const buildWeek = () => {
 buildWeek();
 setInterval(() => { if (week.dataset.base !== nowParts().date) buildWeek(); }, 6e4);
 
+// ---------- From Alnur: a YouTube player opens only when someone asks for it ----------
+main.querySelectorAll('[data-videos] [data-video]').forEach((card) => {
+  const button = card.querySelector('.ax-video-load'), slot = card.querySelector('.ax-video-slot'), link = card.querySelector('.ax-video-link');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    if (!slot.hidden) {
+      slot.replaceChildren(); slot.hidden = true; link.hidden = false;
+      button.setAttribute('aria-expanded', 'false'); button.textContent = button.dataset.loadLabel;
+      return;
+    }
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${card.dataset.video}?playsinline=1&rel=0`;
+    frame.title = card.dataset.title;
+    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    slot.replaceChildren(frame); slot.hidden = false; link.hidden = true;
+    button.setAttribute('aria-expanded', 'true'); button.textContent = button.dataset.closeLabel;
+  });
+  card.querySelector('img')?.addEventListener('error', (e) => { e.target.hidden = true; });
+});
+
 // ---------- Depth while scrolling ----------
 // Each effect says which element moves, over which stretch of scrolling, and how it looks at
 // each point along that stretch. The browser then runs it on the compositor, tied to the scroll.
@@ -284,7 +306,7 @@ const motion = (() => {
     });
 
     // Every other photo drifts inside its frame.
-    main.querySelectorAll('.ax-reel img, .ax-paths img').forEach((img) =>
+    main.querySelectorAll('.ax-reel img, .ax-paths img, .ax-quest img').forEach((img) =>
       add(img, img.parentElement, cover, (p) => ({ transform: `translate3d(0, ${(-5 + 10 * p).toFixed(2)}%, 0) scale(1.12)` })));
 
     // Find your place: the middle column floats slightly against the other two.

@@ -211,6 +211,59 @@ body:has(main.ax-home) {
 .ax-facts h3 { font-size: 1.2rem; margin-bottom: .3rem; }
 .ax-facts p { color: var(--ink-soft); }
 
+
+/* ---------- How can we help ---------- */
+.ax-help { background: var(--plaster-deep); }
+.ax-help-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.ax-help-card { display: block; text-decoration: none; background: #fff; padding: 1.4rem 1.4rem 1.5rem; border-top: 3px solid var(--emerald); }
+.ax-help-card:hover { border-top-color: var(--thread); }
+.ax-help-card h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+.ax-help-card p { color: var(--ink-soft); }
+
+/* ---------- Youth: the Quest recap ---------- */
+.ax-quest { background: var(--emerald); color: var(--plaster); padding-block: 4.5rem; overflow: hidden; }
+.ax-quest-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3.5rem; align-items: center; }
+.ax-quest .ax-photo { aspect-ratio: 3 / 4; max-height: 520px; }
+.ax-quest-kicker { color: var(--thread-soft); font-weight: 650; margin-bottom: .6rem !important; }
+.ax-quest h2 { font-size: clamp(2rem, 1.3rem + 1.8vw, 2.7rem); color: #fbfaf5; margin-bottom: 1rem; }
+.ax-quest-copy > p:not(.ax-quest-kicker) { color: #d2e0d9; max-width: 46ch; }
+.ax-quest-next { margin-top: .8rem !important; }
+
+/* ---------- From Alnur: short videos that load only when asked ---------- */
+.ax-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.ax-video-poster { position: relative; aspect-ratio: 9 / 12; background: var(--emerald-deep); overflow: hidden; }
+.ax-video-poster img { width: 100%; height: 100%; object-fit: cover; }
+.ax-video-poster img[hidden] { display: none; }
+.ax-video-link[hidden], .ax-video-slot[hidden] { display: none; }
+.ax-video-slot, .ax-video-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ax-video-date { font-size: .85rem; color: var(--ink-soft); margin-top: .8rem !important; }
+.ax-video h3 { font-size: 1.15rem; margin-top: .2rem; }
+.ax-video-actions { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .6rem; align-items: center; }
+.ax-video-actions a, .ax-video-load { font: inherit; font-weight: 700; font-size: .95rem; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.ax-video-load[hidden] { display: none; }
+.ax-shorts-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; margin-top: 1.8rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--ink-soft); }
+.ax-channels { display: flex; gap: 1.2rem; }
+.ax-channels a { font-weight: 700; color: var(--ink); }
+
+/* ---------- The giving invitation, in the homepage's colors, with its verse showing ---------- */
+body:has(main.ax-home) .giving-nudge[id] {
+  background: #06281ff7;
+  color: #fbfaf5;
+  border: 1px solid #d4a94f99;
+  border-radius: 4px;
+  grid-template-areas: "title action close" "line action close" "verse action close";
+}
+body:has(main.ax-home) .giving-nudge[id] h2 { font-family: "Reem Kufi Variable", "Albert Sans Variable", sans-serif; font-weight: 600; letter-spacing: 0; color: #ecd59f; font-size: 1.2rem; }
+body:has(main.ax-home) .giving-nudge[id] > p { color: #d2e0d9; }
+body:has(main.ax-home) .giving-nudge[id] .giving-nudge-verse { display: block; grid-area: verse; font-size: .85rem; color: #b9cdc4; }
+body:has(main.ax-home) .giving-nudge[id] .giving-nudge-verse a { color: #ecd59f; }
+body:has(main.ax-home) .giving-nudge[id] .giving-nudge-action { background: #d4a94f; color: #06281f; border-color: #d4a94f; border-radius: 3px; }
+body:has(main.ax-home) .giving-nudge[id] .giving-nudge-close { color: #ecd59f; }
+@media (width <= 700px) {
+  body:has(main.ax-home) .giving-nudge[id] { grid-template-areas: "title close" "verse verse" "action action"; }
+  body:has(main.ax-home) .giving-nudge[id] .giving-nudge-verse { margin: 0; }
+}
+
 /* ---------- Scroll depth ----------
    The homepage script moves these with transforms only. Until it runs, and for anyone who
    prefers reduced motion, everything simply sits in its final place. */
@@ -231,6 +284,11 @@ body:has(main.ax-home) {
   .ax-path:nth-child(2) { margin-top: 0; }
   .ax-path .ax-photo { aspect-ratio: 5 / 4; }
   .ax-give-grid, .ax-visit-grid { grid-template-columns: 1fr; }
+  .ax-help-grid { grid-template-columns: 1fr; }
+  .ax-quest-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .ax-quest .ax-photo { aspect-ratio: 5 / 4; max-height: none; }
+  .ax-video-grid { grid-auto-flow: column; grid-auto-columns: 72%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+  .ax-video { scroll-snap-align: start; }
 }
 
 @media (max-width: 560px) {

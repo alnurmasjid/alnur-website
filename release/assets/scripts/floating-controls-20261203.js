@@ -9,20 +9,20 @@ const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(run
 // ----- Giving invitation -----
 // It waits until the visitor has scrolled past prayer times and this week's programs,
 // steps aside while the page's own giving section or the footer is on screen,
-// and stays closed for 30 days once someone closes it.
+// and stays closed for 7 days once someone closes it.
 const nudge = document.querySelector('#giving-nudge');
 if (nudge) {
   const KEY = 'alnur-giving-closed-at';
   const OLD_SESSION_KEY = 'alnur-giving-dismissed-v1';
-  const QUIET_DAYS = 30;
+  const QUIET_DAYS = 7;
   let closed = false;
   try {
     const at = Number(localStorage.getItem(KEY));
     closed = (at > 0 && Date.now() - at < QUIET_DAYS * 864e5) || sessionStorage.getItem(OLD_SESSION_KEY) === '1';
   } catch {}
 
-  const readFirst = document.querySelector('.agenda-section') || document.querySelector('#prayer');
-  const stepAsideFor = [...document.querySelectorAll('.support-section, .site-footer')];
+  const readFirst = document.querySelector('.agenda-section, .ax-week') || document.querySelector('#prayer');
+  const stepAsideFor = [...document.querySelectorAll('.support-section, .ax-give, .site-footer')];
   const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
 
   const update = () => {
