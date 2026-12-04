@@ -1,0 +1,51 @@
+/* December 2026: the header and footer on every page move to the new homepage's deeper green,
+   with the masjid's name set in the Kufi lettering. Loaded after the main and polish stylesheets. */
+
+.site-header {
+  background: #06281ff5;
+  border-block-end-color: #ecd59f26;
+}
+
+.brand strong {
+  font-family: "Reem Kufi Variable", "Albert Sans Variable", sans-serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: 0;
+  color: #ecd59f;
+}
+
+.brand small {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .72rem;
+  font-weight: 600;
+  color: #c7d5cf;
+}
+
+.site-footer {
+  background: #06281f;
+}
+
+.carpet-ribbon {
+  background: #093a2d;
+  box-shadow: none;
+}
+
+.footer-grid h2 {
+  font-family: "Reem Kufi Variable", "Albert Sans Variable", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.footer-grid h3,
+.footer-kicker {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #ecd59f;
+}
+
+[dir="rtl"] .footer-grid h2 {
+  line-height: 1.3;
+}

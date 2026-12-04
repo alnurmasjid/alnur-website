@@ -1,0 +1,252 @@
+/* The homepage, December 2026: emerald and gold thread, with the community's own photos in arches.
+   Every class here starts with "ax-" so nothing from the older homepage styles can reach it. */
+
+body:has(main.ax-home) {
+  background: #f1f2ee;
+  background-attachment: scroll;
+}
+
+.ax-home {
+  --night: #06281f;
+  --emerald: #0d4a3a;
+  --emerald-deep: #093a2d;
+  --emerald-lift: #14604c;
+  --thread: #d4a94f;
+  --thread-soft: #ecd59f;
+  --plaster: #f1f2ee;
+  --plaster-deep: #e4e7e0;
+  --ink: #0f2a22;
+  --ink-soft: #4a5d55;
+  --rule: #cdd3ca;
+  --kufi: "Reem Kufi Variable", "Albert Sans Variable", sans-serif;
+  --arch: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 125V46C0 22 26 6 50 0C74 6 100 22 100 46V125Z"/></svg>');
+  --arch-wide: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 125V30C0 14 24 5 50 0C76 5 100 14 100 30V125Z"/></svg>');
+  display: block;
+  background: var(--plaster);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.ax-home :is(h1, h2, h3) {
+  font-family: var(--kufi);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.12;
+  margin: 0;
+  color: inherit;
+  max-width: none;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .ax-home :is(h1, h2, h3) { line-height: 1.3; }
+.ax-home p { margin: 0; }
+.ax-home a { color: inherit; }
+.ax-home figure { margin: 0; }
+.ax-home img { display: block; max-width: 100%; }
+.ax-home :focus-visible { outline: 3px solid var(--thread); outline-offset: 3px; }
+.ax-wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Every photo shares one grade, so phone pictures read as one set */
+.ax-photo { position: relative; overflow: hidden; background: var(--emerald-deep); }
+.ax-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.05) brightness(1.02); }
+.ax-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, #06281f40); pointer-events: none; }
+.ax-arched { -webkit-mask: var(--arch) 0 0 / 100% 100%; mask: var(--arch) 0 0 / 100% 100%; }
+.ax-arched-wide { -webkit-mask: var(--arch-wide) 0 0 / 100% 100%; mask: var(--arch-wide) 0 0 / 100% 100%; }
+
+/* Photos that drift inside their frames are drawn a little larger, so no edge ever shows */
+.ax-drift img { transform: scale(1.12); }
+
+/* The woven carpet border, used as a band above the darker sections */
+.ax-band { position: relative; height: 40px; overflow: hidden; overflow: clip; }
+.ax-band span {
+  position: absolute; inset-block: 0; inset-inline: -240px;
+  background: url(/design/alnur-carpet-border-v2.svg) 0 50% / auto 100% repeat-x;
+  opacity: .85;
+}
+
+/* Buttons */
+.ax-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.7rem; }
+.ax-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.3rem; border-radius: 3px; font-weight: 700; text-decoration: none; font-size: 1rem; }
+.ax-btn-gold { background: var(--thread); color: var(--night) !important; }
+.ax-btn-gold:hover { background: var(--thread-soft); }
+.ax-btn-line { border: 1.5px solid #f1f2ee8c; color: #fbfaf5; }
+.ax-btn-line:hover { border-color: #fbfaf5; }
+.ax-btn-ink { background: var(--emerald); color: #fbfaf5 !important; }
+.ax-btn-ink:hover { background: var(--emerald-lift); }
+
+/* ---------- Welcome: an arcade of photos, like the arches of the prayer hall ---------- */
+.ax-hero { position: relative; background: var(--emerald); color: var(--plaster); overflow: hidden; isolation: isolate; }
+.ax-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(110% 90% at 90% 0%, var(--emerald-lift) 0%, transparent 60%), radial-gradient(90% 80% at 0% 100%, var(--emerald-deep) 0%, transparent 70%); }
+.ax-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .06; background: url(/design/alnur-carpet-motif.svg) 0 0 / 220px 171px; }
+.ax-hero-in { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 3rem; align-items: center; padding-block: 3.5rem 3rem; }
+.ax-salam { font-family: var(--kufi); font-size: clamp(2.4rem, 1.4rem + 3.4vw, 3.9rem); color: var(--thread); line-height: 1; margin-bottom: 1.1rem !important; }
+.ax-hero h1 { font-size: clamp(2rem, 1.2rem + 2.2vw, 2.6rem); max-width: 18ch; color: #fbfaf5; }
+.ax-lede { margin-top: 1rem !important; max-width: 42ch; font-size: 1.1rem; color: #d2e0d9; }
+
+.ax-arcade { display: grid; grid-template-columns: .7fr 1.7fr .7fr; gap: .9rem; align-items: end; height: min(58vh, 500px); perspective: 1100px; }
+.ax-col { height: 100%; display: flex; align-items: flex-end; transform-style: preserve-3d; }
+.ax-col-start { transform-origin: 100% 100%; }
+.ax-col-end { transform-origin: 0% 100%; }
+[dir="rtl"] .ax-col-start { transform-origin: 0% 100%; }
+[dir="rtl"] .ax-col-end { transform-origin: 100% 100%; }
+.ax-col .ax-photo { width: 100%; height: 100%; }
+.ax-col-start .ax-photo, .ax-col-end .ax-photo { height: 78%; }
+.ax-arcade .ax-photo::before { content: ""; position: absolute; inset: 0; border: 1px solid #ecd59f80; -webkit-mask: var(--arch) 0 0 / 100% 100%; mask: var(--arch) 0 0 / 100% 100%; z-index: 1; pointer-events: none; }
+
+.ax-next { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid #ecd59f59; }
+.ax-next[hidden] { display: none; }
+.ax-next-label { width: 100%; font-size: .95rem; color: #b9cdc4; }
+.ax-next-name { font-family: var(--kufi); font-size: 2rem; color: var(--thread-soft); }
+.ax-next-time { font-size: 2.6rem; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+.ax-next-when { color: #c5d6ce; }
+
+/* The one entrance on arrival: the three arches rise into place, like people standing for prayer */
+@media (prefers-reduced-motion: no-preference) {
+  .ax-arcade .ax-photo { animation: ax-rise 1s cubic-bezier(.2, .75, .2, 1) both; transform-origin: 50% 100%; }
+  .ax-col-start .ax-photo { animation-delay: .12s; }
+  .ax-col-end .ax-photo { animation-delay: .24s; }
+  .ax-salam { animation: ax-fade .9s ease-out .15s both; }
+}
+@keyframes ax-rise { from { opacity: 0; transform: translateY(48px) rotateX(16deg); } to { opacity: 1; transform: none; } }
+@keyframes ax-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Prayer times: one arch per prayer, like a row of worshippers ---------- */
+.ax-saff-wrap { background: var(--emerald-deep); color: var(--plaster); position: relative; scroll-margin-top: var(--header-height, 72px); }
+.ax-saff-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 2.2rem 1.2rem; }
+.ax-saff-bar h2 { font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.5rem); color: #fbfaf5; }
+.ax-day { display: flex; align-items: center; gap: .75rem; }
+.ax-day[hidden] { display: none; }
+.ax-day button { width: 44px; height: 44px; border-radius: 3px; border: 1px solid #ecd59f66; background: transparent; color: var(--thread-soft); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.ax-day button:hover:not(:disabled) { border-color: var(--thread-soft); }
+.ax-day button:disabled { opacity: .3; cursor: default; }
+[dir="rtl"] .ax-day button span { display: inline-block; transform: scaleX(-1); }
+.ax-day-name { font-weight: 650; }
+.ax-day-hijri { font-size: .9rem; color: #a9c0b6; }
+.ax-saff { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; padding-bottom: 2.2rem; perspective: 900px; }
+.ax-saff[hidden] { display: none; }
+.ax-arch { position: relative; aspect-ratio: 6 / 7; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding: 0 .5rem 1.1rem; color: #fbfaf5; transform-origin: 50% 100%; }
+.ax-arch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ax-arch svg path { fill: #06281f73; stroke: var(--thread); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.ax-p-name { position: relative; font-family: var(--kufi); font-size: 1.3rem; color: var(--thread-soft); }
+.ax-p-iqamah { position: relative; font-size: 1.7rem; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: .15rem; }
+.ax-p-athan { position: relative; font-size: .86rem; color: #b6cbc1; margin-top: .1rem; min-height: 1.4em; }
+.ax-arch.is-quiet .ax-p-iqamah { font-size: 1.3rem; font-weight: 600; color: #b6cbc1; }
+.ax-arch.is-next svg path { fill: var(--thread); stroke: var(--thread-soft); }
+.ax-arch.is-next, .ax-arch.is-next .ax-p-name { color: var(--night); }
+.ax-arch.is-next .ax-p-athan { color: #3d3a22; }
+.ax-saff-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; border-top: 1px solid #ecd59f40; padding-block: 1rem 1.4rem; font-size: .9rem; color: #a9c0b6; }
+.ax-saff-foot a { color: var(--thread-soft); }
+.ax-saff-status { padding: 1rem 0 2.5rem; color: #d2e0d9; }
+.ax-saff-status[hidden] { display: none; }
+.ax-saff-status a { color: var(--thread-soft); }
+
+/* ---------- Shared section layout ---------- */
+.ax-section { padding-block: 5rem; }
+.ax-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+.ax-head h2 { font-size: clamp(2rem, 1.3rem + 1.8vw, 2.7rem); }
+.ax-head p { max-width: 46ch; color: var(--ink-soft); }
+.ax-head a, .ax-more { font-weight: 700; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+
+/* ---------- This week ---------- */
+.ax-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.ax-wday { padding: 1rem .8rem 1.4rem; border-inline-end: 1px solid var(--rule); min-height: 200px; }
+.ax-wday:last-child { border-inline-end: 0; }
+.ax-wday-name { font-weight: 700; }
+.ax-today { margin-inline-start: .5rem; font-size: .75rem; font-weight: 700; background: var(--thread); color: var(--night); padding: .1rem .4rem; border-radius: 2px; vertical-align: .1em; }
+.ax-wday-date { font-size: .85rem; color: var(--ink-soft); margin-bottom: 1rem; }
+.ax-prog { display: block; text-decoration: none; padding: .7rem .75rem .75rem; margin-bottom: .6rem; background: #fff; border-inline-start: 3px solid var(--emerald); }
+.ax-prog:hover { background: #fbfbf8; }
+.ax-prog b { display: block; font-family: var(--kufi); font-weight: 600; font-size: 1.05rem; line-height: 1.25; }
+.ax-prog span { display: block; font-size: .85rem; color: var(--ink-soft); margin-top: .15rem; }
+.ax-prog.is-kids { border-color: var(--thread); }
+.ax-wday-quiet { font-size: .85rem; color: #6f7f78; }
+
+/* ---------- Life at Alnur: a run of photos straight from the gallery ---------- */
+.ax-life { background: var(--night); color: var(--plaster); padding-block: 4.5rem 4rem; overflow: hidden; }
+.ax-life .ax-head p { color: #b9cdc4; }
+.ax-life .ax-head a { color: var(--thread-soft); }
+.ax-reel { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; grid-template-rows: 240px 240px; gap: .9rem; }
+.ax-reel > :nth-child(1) { grid-row: 1 / span 2; grid-column: 1; }
+.ax-reel > :nth-child(2) { grid-column: 2; grid-row: 1; }
+.ax-reel > :nth-child(3) { grid-column: 2; grid-row: 2; }
+.ax-reel > :nth-child(4) { grid-row: 1 / span 2; grid-column: 3; }
+.ax-reel figcaption { position: absolute; inset-inline: 1rem; bottom: .9rem; z-index: 1; font-size: .9rem; color: #fbfaf5; text-shadow: 0 1px 8px #000a; }
+
+/* ---------- Find your place ---------- */
+.ax-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem; align-items: start; }
+.ax-path:nth-child(2) { margin-top: 3rem; }
+.ax-path .ax-photo { aspect-ratio: 4 / 5; margin-bottom: 1.3rem; }
+.ax-path h3 { font-size: 1.5rem; margin-bottom: .5rem; }
+.ax-path p { color: var(--ink-soft); }
+.ax-more { display: inline-block; margin-top: .8rem; margin-inline-end: 1rem; }
+.ax-sisters { margin-top: 3.5rem; display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: 1.8rem; }
+.ax-sisters p { max-width: 60ch; }
+
+/* ---------- Giving ---------- */
+.ax-give { position: relative; color: var(--plaster); isolation: isolate; background: var(--night); }
+.ax-give::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .07; background: url(/design/alnur-carpet-motif.svg) 0 0 / 220px 171px; }
+.ax-give-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 5rem; }
+.ax-give h2 { font-size: clamp(2rem, 1.3rem + 1.8vw, 2.7rem); color: #fbfaf5; }
+.ax-give-copy p { color: #d2e0d9; margin-top: 1rem; max-width: 44ch; }
+.ax-give-options { display: grid; gap: .9rem; }
+.ax-give-opt { display: block; text-decoration: none; padding: 1.3rem 1.5rem; border: 1px solid #ecd59f66; background: #06281fb3; }
+.ax-give-opt:hover { border-color: var(--thread-soft); }
+.ax-give-opt b { display: block; font-family: var(--kufi); font-size: 1.5rem; font-weight: 600; }
+.ax-give-opt span { color: #c5d6ce; }
+.ax-give-opt.is-main { background: var(--thread); color: var(--night); border-color: var(--thread); }
+.ax-give-opt.is-main:hover { background: var(--thread-soft); }
+.ax-give-opt.is-main span { color: #3d3a22; }
+.ax-give-other { font-size: .95rem; color: #c5d6ce; }
+.ax-give-other a { color: var(--thread-soft); }
+
+/* ---------- Visit ---------- */
+.ax-visit { background: var(--plaster-deep); }
+.ax-visit-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 3rem; align-items: center; }
+.ax-address { font-size: clamp(1.9rem, 1.2rem + 1.6vw, 2.4rem) !important; line-height: 1.1; }
+.ax-city { color: var(--ink-soft); margin-top: .5rem !important; }
+.ax-visit .ax-btn-line { border-color: var(--ink); color: var(--ink); }
+.ax-facts { display: grid; gap: 1.4rem; }
+.ax-facts h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+.ax-facts p { color: var(--ink-soft); }
+
+/* ---------- Scroll depth ----------
+   The homepage script moves these with transforms only. Until it runs, and for anyone who
+   prefers reduced motion, everything simply sits in its final place. */
+.ax-moving { will-change: transform; }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 1000px) {
+  .ax-hero-in { grid-template-columns: 1fr; gap: 1.8rem; padding-block: 1.5rem 2rem; }
+  .ax-arcade { order: -1; height: 240px; gap: .6rem; }
+  .ax-saff { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem .6rem; }
+  .ax-week { grid-template-columns: 1fr; border-top: 0; }
+  .ax-wday { display: grid; grid-template-columns: 7.5rem 1fr; gap: .2rem 1rem; min-height: 0; border-inline-end: 0; border-top: 1px solid var(--rule); padding: 1rem 0; }
+  .ax-wday-head { grid-row: span 3; }
+  .ax-reel { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 180px 220px; }
+  .ax-reel > :nth-child(n) { grid-row: auto; grid-column: auto; }
+  .ax-reel > :nth-child(1), .ax-reel > :nth-child(4) { grid-column: span 2; }
+  .ax-paths { grid-template-columns: 1fr; gap: 3rem; }
+  .ax-path:nth-child(2) { margin-top: 0; }
+  .ax-path .ax-photo { aspect-ratio: 5 / 4; }
+  .ax-give-grid, .ax-visit-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .ax-arcade { height: 200px; }
+  .ax-salam { margin-bottom: .7rem !important; }
+  .ax-lede { font-size: 1.02rem; }
+  .ax-next { margin-top: 1.4rem; }
+  .ax-next-name { font-size: 1.7rem; }
+  .ax-next-time { font-size: 2.2rem; }
+  .ax-arch { aspect-ratio: 4 / 5; padding-bottom: .9rem; }
+  .ax-p-name { font-size: 1.1rem; }
+  .ax-p-iqamah { font-size: 1.3rem; }
+  .ax-p-athan { font-size: .78rem; }
+  .ax-section { padding-block: 3.5rem; }
+  .ax-wday { grid-template-columns: 1fr; }
+  .ax-wday-head { grid-row: auto; }
+  .ax-wday.is-quiet-day { display: none; }
+  .ax-give-grid { padding-block: 3.5rem; }
+}
