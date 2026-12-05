@@ -303,7 +303,7 @@ const motion = (() => {
     // Life at Alnur: the tall photos travel a little faster than the small ones.
     const reel = $('.ax-reel');
     if (big) [...reel.children].forEach((fig, i) => {
-      if (i === 0 || i === 3) add(fig, reel, cover, (p) => ({ transform: `translate3d(0, ${px(28 - 56 * p)}, 0)` }));
+      if (i === 0 || i === 2) add(fig, reel, cover, (p) => ({ transform: `translate3d(0, ${px(28 - 56 * p)}, 0)` }));
     });
 
     // Every other photo drifts inside its frame.
