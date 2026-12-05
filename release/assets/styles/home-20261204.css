@@ -93,7 +93,8 @@ body:has(main.ax-home) {
 [dir="rtl"] .ax-col-end { transform-origin: 100% 100%; }
 .ax-col .ax-photo { width: 100%; height: 100%; }
 .ax-col-start .ax-photo, .ax-col-end .ax-photo { height: 78%; }
-.ax-arcade .ax-photo::before { content: ""; position: absolute; inset: 0; border: 1px solid #ecd59f80; -webkit-mask: var(--arch) 0 0 / 100% 100%; mask: var(--arch) 0 0 / 100% 100%; z-index: 1; pointer-events: none; }
+.ax-arched::before, .ax-arched-wide::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--bevel-arch) 0 0 / 100% 100% no-repeat; }
+.ax-arched-wide::before { background-image: var(--bevel-arch-wide); }
 
 .ax-next { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid #ecd59f59; }
 .ax-next[hidden] { display: none; }

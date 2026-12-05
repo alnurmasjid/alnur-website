@@ -142,6 +142,7 @@ body:has(#main-content.interior-page) {
   background: #093a2d;
 }
 #main-content.interior-page .page-hero-window::after { display: none; }
+#main-content.interior-page .page-hero-window::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--bevel-arch) 0 0 / 100% 100% no-repeat; display: block; border: 0; }
 #main-content.interior-page .page-hero-window img { filter: saturate(.88) contrast(1.05) brightness(1.02); }
 
 /* The "On this page" links sit in a slim band under the welcome */
