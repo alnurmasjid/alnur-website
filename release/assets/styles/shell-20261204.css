@@ -26,10 +26,12 @@
   background: #06281f;
 }
 
+/* The footer's woven strip matches the homepage's gold border */
 .carpet-ribbon {
-  background: #093a2d;
+  background: #093a2d url(/design/alnur-carpet-border-v2.svg) 0 50% / auto 40px repeat-x;
   box-shadow: none;
 }
+.carpet-ribbon .carpet-textile { display: none; }
 
 .footer-grid h2 {
   font-family: "Reem Kufi Variable", "Albert Sans Variable", sans-serif;

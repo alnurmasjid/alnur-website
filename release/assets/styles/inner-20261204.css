@@ -1,0 +1,167 @@
+/* December 2026: every inner page in the homepage's design. An emerald welcome with the page's photo
+   in an arch, then light plaster sections for reading, with the gold and deep-green bands kept for
+   emphasis. The older components all read their colors from shared variables, so the light sections
+   simply give those variables light values. */
+
+body:has(#main-content.interior-page) {
+  background: #f1f2ee;
+  background-attachment: scroll;
+}
+
+#main-content.interior-page {
+  --arch: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 125V46C0 22 26 6 50 0C74 6 100 22 100 46V125Z"/></svg>');
+  --kufi: "Reem Kufi Variable", "Albert Sans Variable", sans-serif;
+  background: #f1f2ee;
+}
+
+/* ---------- Light reading sections ---------- */
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) {
+  --canvas: #f1f2ee;
+  --canvas-soft: #ffffff;
+  --canvas-deep: #e4e7e0;
+  --canvas-lift: #dfe4dc;
+  --text: #0f2a22;
+  --text-muted: #4a5d55;
+  --accent: #0d4a3a;
+  --accent-soft: #0d4a3a;
+  --line: #cdd3ca;
+  --line-strong: #a9b4aa;
+  --danger: #a3361f;
+  --danger-surface: #fbe9e4;
+  color-scheme: light;
+  background: var(--canvas);
+  color: var(--text);
+}
+#main-content.interior-page > section.section-soft:not(.page-hero) { background: #e4e7e0; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .section-photo-layer { display: none; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .section-heading { text-shadow: none; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) select { color-scheme: light; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .button-gold { color: #fbfaf5; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .button-gold:hover { background: #14604c; border-color: #14604c; color: #fbfaf5; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .button-ghost:hover,
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .button-outline-light:hover { background: #0d4a3a; border-color: #0d4a3a; color: #fbfaf5; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .button-outline-light { color: #0f2a22; border-color: #0f2a22; }
+
+/* Cards on light sections: white, with an emerald rule on top, like the homepage's help cards */
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .content-card {
+  background: #fff;
+  padding: 1.5rem 1.5rem 1.6rem;
+  border-top: 3px solid #0d4a3a;
+  min-height: 0;
+}
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .content-card::before { display: none; }
+#main-content.interior-page .card-grid { gap: .9rem; }
+
+/* Older cards and panels that set their own dark green turn white on the light sections */
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) :is(.agenda-card, .program-detail, .archive-lead, .video-load, .service-path:hover) {
+  background: #fff;
+  border-color: #cdd3ca;
+  color: #0f2a22;
+}
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) :is(.agenda-card, .program-detail, .archive-lead) { border-top: 3px solid #0d4a3a; border-radius: 0; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .critical-notice { color: #0f2a22; }
+#main-content.interior-page > section:not(.page-hero, .section-gold, .section-dark) .critical-notice :is(span, strong) { color: inherit; }
+
+/* ---------- Deep bands kept for emphasis ---------- */
+#main-content.interior-page > section.section-gold { background: #0d4a3a; }
+#main-content.interior-page > section.section-dark { background: #06281f; }
+
+/* ---------- Type: the Kufi lettering for headings, plain sentence case for small labels ---------- */
+#main-content.interior-page :is(h1, h2, h3) {
+  font-family: var(--kufi);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+#main-content.interior-page h2:not(.sr-only) { font-size: clamp(1.9rem, 1.3rem + 1.7vw, 2.6rem); line-height: 1.12; }
+#main-content.interior-page h3:not(.sr-only) { font-size: clamp(1.15rem, 1.05rem + .35vw, 1.35rem); line-height: 1.25; }
+[dir="rtl"] #main-content.interior-page :is(h1, h2, h3) { line-height: 1.35; }
+#main-content.interior-page :is(.section-context, .eyebrow, .card-meta) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .95rem;
+  font-weight: 700;
+}
+#main-content.interior-page .text-link { text-decoration: underline; text-decoration-color: #d4a94f; text-decoration-thickness: 2px; }
+
+/* ---------- The welcome: emerald, the carpet motif, and the page's photo in an arch ---------- */
+#main-content.interior-page > .page-hero {
+  --canvas: #0d4a3a;
+  --canvas-deep: #06281f;
+  --accent: #d4a94f;
+  --accent-soft: #ecd59f;
+  min-height: 0;
+  background: #0d4a3a;
+  padding-block: 3rem 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#main-content.interior-page > .page-hero::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .06;
+  background: url(/design/alnur-carpet-motif.svg) 0 0 / 220px 171px;
+}
+#main-content.interior-page > .page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(110% 90% at 90% 0%, #14604c 0%, transparent 60%), radial-gradient(90% 80% at 0% 100%, #093a2d 0%, transparent 70%);
+}
+#main-content.interior-page .page-hero-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+#main-content.interior-page .page-hero-copy { padding-bottom: 3rem; }
+#main-content.interior-page .page-hero h1 {
+  font-size: clamp(2.3rem, 1.4rem + 2.6vw, 3.5rem);
+  line-height: 1.08;
+  color: #fbfaf5;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+[dir="rtl"] #main-content.interior-page .page-hero h1 { line-height: 1.3; }
+#main-content.interior-page .page-hero .eyebrow { color: #d4a94f; font-family: var(--kufi); font-size: 1.15rem; font-weight: 600; }
+#main-content.interior-page .page-hero .hero-intro { color: #d2e0d9; }
+#main-content.interior-page .page-hero-media { align-self: end; }
+#main-content.interior-page .interior-carpet { display: none; }
+#main-content.interior-page .page-hero-window {
+  min-height: 0;
+  height: min(52vh, 460px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  -webkit-mask: var(--arch) 0 0 / 100% 100%;
+  mask: var(--arch) 0 0 / 100% 100%;
+  background: #093a2d;
+}
+#main-content.interior-page .page-hero-window::after { display: none; }
+#main-content.interior-page .page-hero-window img { filter: saturate(.88) contrast(1.05) brightness(1.02); }
+
+/* The "On this page" links sit in a slim band under the welcome */
+#main-content.interior-page .page-hero .section-jumps {
+  position: relative;
+  margin-top: 0;
+  padding-block: .9rem;
+  border-top: 1px solid #ecd59f40;
+}
+#main-content.interior-page .section-jumps p { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+#main-content.interior-page .section-jumps a { color: #ecd59f; }
+
+/* ---------- Photos in the page body share the homepage's grade ---------- */
+#main-content.interior-page figure img { filter: saturate(.88) contrast(1.05) brightness(1.02); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  #main-content.interior-page > .page-hero { padding-top: 1.5rem; }
+  #main-content.interior-page .page-hero-grid { grid-template-columns: 1fr; gap: .9rem; }
+  #main-content.interior-page .page-hero-media { order: -1; }
+  #main-content.interior-page .page-hero-window { height: 240px; min-height: 0; }
+  #main-content.interior-page .page-hero-copy { padding-bottom: 1.6rem; }
+}
