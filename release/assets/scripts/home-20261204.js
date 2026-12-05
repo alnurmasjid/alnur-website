@@ -279,10 +279,11 @@ const motion = (() => {
     // themselves have left the screen; on wider screens it runs until the whole welcome has gone.
     const hero = big ? $('.ax-hero') : $('.ax-arcade');
     const heroRange = (g) => [0, Math.max(g.top + g.h, 1)];
-    add($('.ax-hero-copy'), hero, heroRange, (p) => ({ transform: `translate3d(0, ${px(-44 * k * p)}, 0)` }));
+    // When the arches sit above the text (phones and tablets), the text and middle arch stay put so they never overlap.
+    if (big) add($('.ax-hero-copy'), hero, heroRange, (p) => ({ transform: `translate3d(0, ${px(-44 * k * p)}, 0)` }));
     add($('.ax-col-start'), hero, heroRange, (p) => ({ transform: `translate3d(0, ${px(-90 * k * p)}, 0) rotateY(${(14 * k * p * flip).toFixed(2)}deg)` }));
     add($('.ax-col-end'), hero, heroRange, (p) => ({ transform: `translate3d(0, ${px(-90 * k * p)}, 0) rotateY(${(-14 * k * p * flip).toFixed(2)}deg)` }));
-    add($('.ax-col-mid'), hero, heroRange, (p) => ({ transform: `translate3d(0, ${px(36 * k * p)}, 0) scale(${(1 - 0.04 * p).toFixed(4)})` }));
+    if (big) add($('.ax-col-mid'), hero, heroRange, (p) => ({ transform: `translate3d(0, ${px(36 * k * p)}, 0) scale(${(1 - 0.04 * p).toFixed(4)})` }));
     main.querySelectorAll('.ax-arcade img').forEach((img) =>
       add(img, hero, heroRange, (p) => ({ transform: `translate3d(0, ${(6 * p).toFixed(2)}%, 0) scale(1.12)` })));
 
@@ -306,7 +307,7 @@ const motion = (() => {
     });
 
     // Every other photo drifts inside its frame.
-    main.querySelectorAll('.ax-reel img, .ax-paths img, .ax-quest img').forEach((img) =>
+    main.querySelectorAll('.ax-reel .ax-drift img, .ax-paths .ax-drift img, .ax-quest .ax-drift img').forEach((img) =>
       add(img, img.parentElement, cover, (p) => ({ transform: `translate3d(0, ${(-5 + 10 * p).toFixed(2)}%, 0) scale(1.12)` })));
 
     // Find your place: the middle column floats slightly against the other two.

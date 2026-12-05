@@ -80,12 +80,12 @@ body:has(main.ax-home) {
 .ax-hero { position: relative; background: var(--emerald); color: var(--plaster); overflow: hidden; isolation: isolate; }
 .ax-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(110% 90% at 90% 0%, var(--emerald-lift) 0%, transparent 60%), radial-gradient(90% 80% at 0% 100%, var(--emerald-deep) 0%, transparent 70%); }
 .ax-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .06; background: url(/design/alnur-carpet-motif.svg) 0 0 / 220px 171px; }
-.ax-hero-in { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 3rem; align-items: center; padding-block: 3.5rem 3rem; }
+.ax-hero-in { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 3rem; align-items: center; padding-block: 3.5rem 3rem; }
 .ax-salam { font-family: var(--kufi); font-size: clamp(2.4rem, 1.4rem + 3.4vw, 3.9rem); color: var(--thread); line-height: 1; margin-bottom: 1.1rem !important; }
 .ax-hero h1 { font-size: clamp(2rem, 1.2rem + 2.2vw, 2.6rem); max-width: 18ch; color: #fbfaf5; }
 .ax-lede { margin-top: 1rem !important; max-width: 42ch; font-size: 1.1rem; color: #d2e0d9; }
 
-.ax-arcade { display: grid; grid-template-columns: .7fr 1.7fr .7fr; gap: .9rem; align-items: end; height: min(58vh, 500px); perspective: 1100px; }
+.ax-arcade { display: grid; grid-template-columns: .65fr 1.9fr .65fr; gap: .9rem; align-items: end; height: min(54vh, 470px); perspective: 1100px; }
 .ax-col { height: 100%; display: flex; align-items: flex-end; transform-style: preserve-3d; }
 .ax-col-start { transform-origin: 100% 100%; }
 .ax-col-end { transform-origin: 0% 100%; }
@@ -273,14 +273,15 @@ body:has(main.ax-home) .giving-nudge[id] .giving-nudge-close { color: #ecd59f; }
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 1000px) {
   .ax-hero-in { grid-template-columns: 1fr; gap: 1.8rem; padding-block: 1.5rem 2rem; }
-  .ax-arcade { order: -1; height: 240px; gap: .6rem; }
+  .ax-arcade { order: -1; height: 270px; gap: .6rem; }
   .ax-saff { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem .6rem; }
   .ax-week { grid-template-columns: 1fr; border-top: 0; }
   .ax-wday { display: grid; grid-template-columns: 7.5rem 1fr; gap: .2rem 1rem; min-height: 0; border-inline-end: 0; border-top: 1px solid var(--rule); padding: 1rem 0; }
   .ax-wday-head { grid-row: span 3; }
-  .ax-reel { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 180px 220px; }
+  /* On narrow screens the two portraits sit side by side and the two group photos run full width */
+  .ax-reel { grid-template-columns: 1fr 1fr; grid-template-rows: 240px auto auto; grid-auto-flow: dense; }
   .ax-reel > :nth-child(n) { grid-row: auto; grid-column: auto; }
-  .ax-reel > :nth-child(1), .ax-reel > :nth-child(4) { grid-column: span 2; }
+  .ax-reel > :nth-child(2), .ax-reel > :nth-child(3) { grid-column: span 2; aspect-ratio: 5 / 2; }
   .ax-paths { grid-template-columns: 1fr; gap: 3rem; }
   .ax-path:nth-child(2) { margin-top: 0; }
   .ax-path .ax-photo { aspect-ratio: 5 / 4; }
@@ -293,7 +294,7 @@ body:has(main.ax-home) .giving-nudge[id] .giving-nudge-close { color: #ecd59f; }
 }
 
 @media (max-width: 560px) {
-  .ax-arcade { height: 200px; }
+  .ax-arcade { height: 240px; }
   .ax-salam { margin-bottom: .7rem !important; }
   .ax-lede { font-size: 1.02rem; }
   .ax-next { margin-top: 1.4rem; }
